@@ -89,10 +89,51 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/noble-cannabis-staging/assets/index-CskEHum1.js"></script>
-    <link rel="stylesheet" crossorigin href="/noble-cannabis-staging/assets/index-Ch_uEEhV.css">
+    <script type="module" crossorigin src="/noble-cannabis-staging/assets/index-BAExhnQY.js"></script>
+    <link rel="stylesheet" crossorigin href="/noble-cannabis-staging/assets/index-u4t1JkOV.css">
   </head>
   <body>
+    <style>html,body{background:#0e0e0d}.intro-loader{z-index:100;background:#0e0e0d;position:fixed;inset:0}</style>
+    <script data-noble-logo="/noble-cannabis-staging/images/noble_logo.png">
+      (function () {
+        var key = 'noble_intro_seen'
+        var reduce = false
+        try {
+          reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        } catch (e) {}
+        try {
+          if (reduce) {
+            sessionStorage.setItem(key, '1')
+            return
+          }
+          if (sessionStorage.getItem(key)) return
+          sessionStorage.setItem(key, '1')
+        } catch (e) {
+          return
+        }
+        var script = document.currentScript
+        var logoSrc = script && script.getAttribute('data-noble-logo')
+        if (!logoSrc) return
+        var overlay = document.createElement('div')
+        overlay.className = 'intro-loader'
+        overlay.setAttribute('aria-hidden', 'true')
+        overlay.innerHTML =
+          '<div class="loader-mark"><svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="loader-ring-track" cx="60" cy="60" r="54"></circle><circle class="loader-ring-draw" cx="60" cy="60" r="54"></circle></svg></div>' +
+          '<span class="intro-hairline"><span></span></span>' +
+          '<p class="intro-wordmark">NOBLE CANNABIS CO.</p>' +
+          '<p class="intro-meta">NORMAN, OKLAHOMA · EST. 2019</p>'
+        var mark = overlay.querySelector('.loader-mark')
+        var logo = document.createElement('img')
+        logo.className = 'loader-logo'
+        logo.src = logoSrc
+        logo.alt = ''
+        logo.width = 96
+        logo.height = 96
+        if (mark) mark.appendChild(logo)
+        document.body.appendChild(overlay)
+        document.documentElement.dataset.nobleIntroStart = String(performance.now())
+      })()
+    </script>
     <div id="root"></div>
   </body>
 </html>
